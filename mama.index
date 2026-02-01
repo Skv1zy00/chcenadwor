@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dlaczego warto wypuścić Oskara na dwór?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f6d365;
+            --bg-gradient: linear-gradient(120deg, #f6d365, #fda085);
+            --text-color: #333;
+            --container-bg: rgba(255, 255, 255, 0.9);
+            --highlight-color: #ff6f61;
+        }
+
+        body.dark {
+            --bg-color: #1e1e2f;
+            --bg-gradient: linear-gradient(120deg, #2c2c3e, #3a3a55);
+            --text-color: #f5f5f5;
+            --container-bg: rgba(40, 40, 60, 0.9);
+            --highlight-color: #ffa07a;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.5s ease;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 600px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--highlight-color);
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        ul {
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 15px 0;
+            font-size: 1.2rem;
+            position: relative;
+            padding-left: 35px;
+            transition: transform 0.3s ease;
+        }
+
+        li:hover {
+            transform: scale(1.05);
+        }
+
+        li::before {
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* Emotki dla podpunktów */
+        li:nth-child(1)::before { content: "🌞"; }
+        li:nth-child(2)::before { content: "🏃"; }
+        li:nth-child(3)::before { content: "😎"; }
+        li:nth-child(4)::before { content: "☀️"; }
+        li:nth-child(5)::before { content: "🎉"; }
+
+        .highlight {
+            color: var(--highlight-color);
+            font-weight: bold;
+        }
+
+        /* Pstryczek trybu jasny/ciemny */
+        .switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .switch input {
+            display: none;
+        }
+
+        .slider {
+            width: 50px;
+            height: 25px;
+            background: #ccc;
+            border-radius: 25px;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        input:checked + .slider {
+            background: var(--highlight-color);
+        }
+
+        input:checked + .slider::before {
+            transform: translateX(25px);
+        }
+
+    </style>
+</head>
+<body>
+    <label class="switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider"></span>
+    </label>
+
+    <div class="container">
+        <h1>Wypuść Oskara na dwór!</h1>
+        <ul>
+            <li>Świeże powietrze sprawia, że <span class="highlight">Oskar staje się super produktywny</span>.</li>
+            <li>Ruch na dworze to idealny sposób na <span class="highlight">zdrowe ciało i głowę</span>.</li>
+            <li>Spotkania z przyjaciółmi poprawiają <span class="highlight">nastrój i kreatywność</span>.</li>
+            <li>Promienie słońca dodają <span class="highlight">energii i witaminy D</span> (super dla mózgu!).</li>
+            <li>Wypuszczenie Oskara = <span class="highlight">mniej nudnych argumentów w domu</span>.</li>
+        </ul>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('themeToggle');
+        toggle.addEventListener('change', () => {
+            document.body.classList.toggle('dark', toggle.checked);
+        });
+    </script>
+</body>
+</html>
